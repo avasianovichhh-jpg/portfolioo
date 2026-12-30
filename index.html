@@ -1,1278 +1,185 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Навчальне портфоліо — Анастасія Васянович | КНЕУ</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Налаштування теми Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FAF9F6',
-                        graphite: '#1E242B',
-                        slateMuted: '#5C6672',
-                        navyAccent: '#1E3A5F',
-                        navyHover: '#152A45',
-                        goldAccent: '#C59D5F',
-                    },
-                    boxShadow: {
-                        soft: '0 8px 30px rgba(30, 36, 43, 0.05)',
-                        card: '0 4px 20px rgba(30, 36, 43, 0.04)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background-color: #FAF9F6;
-            color: #1E242B;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-        .page-fade {
-            animation: fadeIn 0.25s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .dropdown:hover .dropdown-menu {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-        .dropdown-menu {
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(6px);
-            transition: all 0.2s ease;
-        }
-        .dropzone-active {
-            border-color: #1E3A5F !important;
-            background-color: rgba(30, 58, 95, 0.05) !important;
-        }
-        /* Візуальне виділення редагованих елементів */
-        body.is-editing [contenteditable="true"] {
-            outline: 2px dashed rgba(30, 58, 95, 0.4);
-            outline-offset: 4px;
-            border-radius: 6px;
-            background-color: rgba(255, 255, 255, 0.85);
-            transition: outline-color 0.2s ease, background-color 0.2s ease;
-        }
-        body.is-editing [contenteditable="true"]:focus {
-            outline-color: #1E3A5F;
-            background-color: #ffffff;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфоліо — Васянович Анастасія</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5b6575;
+      --accent: #1d4ed8;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    nav a:hover { background: var(--bg); color: var(--accent); }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    h1, h2 { margin-top: 0; }
+    .hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .photo {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #eef2ff;
+    }
+    .tasks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .task-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #fafbfe;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .task-title { font-weight: 700; margin: 0 0 4px; }
+    .task-file { font-size: 0.88rem; color: var(--muted); word-break: break-word; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn:hover { opacity: 0.92; }
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-    <!-- Фіксована верхня навігаційна панель -->
-    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-200/70">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
-                <!-- Логотип / Назва -->
-                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-navyAccent text-white flex items-center justify-center font-semibold text-sm sm:text-base shadow-sm group-hover:bg-navyHover transition-colors">
-                        АВ
-                    </div>
-                    <div class="hidden sm:block">
-                        <div class="text-sm font-semibold text-graphite leading-tight">Анастасія Васянович</div>
-                        <div class="text-xs text-slateMuted">Прикладна інформатика · КНЕУ</div>
-                    </div>
-                </button>
-
-                <!-- Десктопна навігація -->
-                <nav class="hidden lg:flex items-center gap-1">
-                    <button onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors text-navyAccent bg-navyAccent/5">
-                        ГОЛОВНА
-                    </button>
-                    <button onclick="navigateTo('about')" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slateMuted hover:text-graphite hover:bg-gray-100">
-                        ПРО МЕНЕ
-                    </button>
-                    <button onclick="navigateTo('hobbies')" data-nav="hobbies" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slateMuted hover:text-graphite hover:bg-gray-100">
-                        МОЇ ЗАХОПЛЕННЯ
-                    </button>
-
-                    <!-- Випадаюче меню МОЇ РОБОТИ -->
-                    <div class="relative dropdown">
-                        <button onclick="navigateTo('works')" data-nav="works" class="nav-link px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slateMuted hover:text-graphite hover:bg-gray-100 flex items-center gap-1">
-                            <span>МОЇ РОБОТИ</span>
-                            <svg class="w-4 h-4 text-slateMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-                            </svg>
-                        </button>
-                        <div class="dropdown-menu absolute right-0 top-full pt-2 w-64">
-                            <div class="bg-white rounded-xl shadow-soft border border-gray-100 py-2 overflow-hidden max-h-96 overflow-y-auto" id="desktop-tasks-dropdown">
-                                <!-- Генерується через JS -->
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-
-                <!-- Кнопки керування -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <button id="edit-toggle-btn" onclick="toggleEditMode()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-gray-200 bg-white hover:border-navyAccent hover:text-navyAccent text-graphite transition-all shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                        </svg>
-                        <span id="edit-toggle-label">Редагувати сторінку</span>
-                    </button>
-
-                    <button onclick="openResetModal()" class="hidden sm:inline-flex items-center px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 border border-red-100 transition-all" title="Скинути зміни до початкового шаблону">
-                        Скинути зміни
-                    </button>
-
-                    <!-- Кнопка мобільного меню -->
-                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-graphite hover:bg-gray-100 focus:outline-none" aria-label="Меню">
-                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Індикатор активного режиму редагування -->
-        <div id="edit-banner" class="hidden bg-navyAccent text-white text-xs sm:text-sm py-2 px-4 text-center">
-            Режим редагування увімкнено — натискайте на будь-який текст, щоб змінити його. Усі зміни зберігаються автоматично.
-        </div>
-
-        <!-- Мобільне меню -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-lg max-h-[80vh] overflow-y-auto">
-            <div class="px-4 py-3 space-y-1">
-                <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-graphite hover:bg-gray-50">
-                    ГОЛОВНА
-                </button>
-                <button onclick="navigateTo('about'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-graphite hover:bg-gray-50">
-                    ПРО МЕНЕ
-                </button>
-                <button onclick="navigateTo('hobbies'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-graphite hover:bg-gray-50">
-                    МОЇ ЗАХОПЛЕННЯ
-                </button>
-                <button onclick="navigateTo('works'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-graphite hover:bg-gray-50">
-                    МОЇ РОБОТИ (Усі)
-                </button>
-                <div class="pt-2 mt-2 border-t border-gray-100">
-                    <div class="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-slateMuted">Підсторінки завдань</div>
-                    <div id="mobile-tasks-list" class="grid grid-cols-1 gap-0.5">
-                        <!-- Генерується через JS -->
-                    </div>
-                </div>
-                <div class="pt-2 mt-2 border-t border-gray-100 sm:hidden">
-                    <button onclick="openResetModal(); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50">
-                        Скинути зміни
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Модальне вікно підтвердження скидання (без alert/confirm) -->
-    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-100 space-y-5">
-            <div class="space-y-2">
-                <h3 class="text-lg font-semibold text-graphite">Скинути всі зміни?</h3>
-                <p class="text-sm text-slateMuted leading-relaxed">
-                    Усі тексти, назви та список завдань повернуться до початкового шаблону (8 завдань). Завантажене фото та прикріплені файли в IndexedDB також буде очищено.
-                </p>
-            </div>
-            <div class="flex items-center justify-end gap-2.5">
-                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-graphite bg-gray-100 hover:bg-gray-200 transition-colors">
-                    Скасувати
-                </button>
-                <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors">
-                    Так, скинути
-                </button>
-            </div>
-        </div>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">Васянович Анастасія · РМ-102d</div>
+      <nav>
+        <a href="#home">Головна</a>
+        <a href="#about">Про мене</a>
+        <a href="#hobbies">Мої захоплення</a>
+        <a href="#works">Мої роботи</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Модальне вікно видалення завдання -->
-    <div id="delete-task-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-gray-100 space-y-5">
-            <div class="space-y-2">
-                <h3 class="text-lg font-semibold text-graphite">Видалити завдання?</h3>
-                <p id="delete-task-modal-text" class="text-sm text-slateMuted leading-relaxed">
-                    Ви впевнені, що хочете видалити це завдання разом із прикріпленим файлом?
-                </p>
-            </div>
-            <div class="flex items-center justify-end gap-2.5">
-                <button onclick="closeDeleteTaskModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-graphite bg-gray-100 hover:bg-gray-200 transition-colors">
-                    Скасувати
-                </button>
-                <button onclick="confirmDeleteTask()" class="px-4 py-2 rounded-xl text-sm font-medium text-white bg-red-600 hover:bg-red-700 transition-colors">
-                    Видалити
-                </button>
-            </div>
+  <main>
+    <section id="home" class="hero">
+      <img class="photo" src="nana.jpg" alt="Фото Васянович Анастасії" />
+      <div>
+        <h1>Навчальне портфоліо з прикладної інформатики</h1>
+        <p>
+          Вітаю! Я Анастасія Васянович, студентка першого курсу дистанційної форми навчання
+          спеціальності «Маркетинг» у КНЕУ (група РМ-102d). Тут зібрані мої виконані
+          практичні та лабораторні роботи (Завдання 1–8).
+        </p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Про мене</h2>
+      <p>
+        Я студентка першого курсу дистанційної форми навчання спеціальності «Маркетинг» у КНЕУ
+        (група РМ-102d) та паралельно займаюся практичною роботою у сфері сервісу й управління.
+        У навчанні ціную структуру, акуратність і прикладний результат — від роботи в таблицях
+        і текстових редакторах до оформлення презентацій та вебсторінок.
+      </p>
+    </section>
+
+    <section id="hobbies">
+      <h2>Мої захоплення</h2>
+      <ul>
+        <li><strong>Спорт і активний спосіб життя:</strong> регулярні тренування та баланс між навчанням і справами.</li>
+        <li><strong>Музика та вокал:</strong> спів як спосіб відновлення після насиченого тижня.</li>
+        <li><strong>Візуальне оформлення та маркетинг:</strong> робота з макетами, фотографіями та подарунковими сертифікатами.</li>
+        <li><strong>Подорожі та нові культури:</strong> знайомство з мовами, сервісом і повсякденним життям у різних країнах.</li>
+      </ul>
+    </section>
+
+    <section id="works">
+      <h2>Мої роботи</h2>
+      <p>Натисніть «Відкрити / завантажити», щоб переглянути або зберегти файл відповідного завдання.</p>
+      <div class="tasks" id="tasks-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const tasks = [
+      { title: "Завдання 1 (1.1)", file: "Завдання_1.1_Васфнович_РМ-102д[1].docx" },
+      { title: "Завдання 2 (1.2)", file: "Васянович_А.С._РМ-102д_завдання_(2)[1].docx" },
+      { title: "Завдання 3", file: "Васянович_Анастасія_РМ-102д[1].pptx" },
+      { title: "Завдання 4", file: "Практична_робота_4.1_Інформатика_Васянович_(1)[1].xlsx" },
+      { title: "Завдання 5", file: "завдання_5_Vasianovych_(1)[1].xlsx" },
+      { title: "Завдання 6", file: "Task6_Vasianovych_(1)[1].xlsx" },
+      { title: "Завдання 7", file: "Завдання_7[1].xlsx" },
+      { title: "Завдання 8", file: "Task8_Васянович_19.12_(1)[1].xlsx" }
+    ];
+
+    const container = document.getElementById("tasks-list");
+    container.innerHTML = tasks.map(t => `
+      <div class="task-card">
+        <div>
+          <p class="task-title">${t.title}</p>
+          <div class="task-file">${t.file}</div>
         </div>
-    </div>
-
-    <!-- Спливаюче повідомлення (тост) -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transition-all duration-300 translate-y-4 opacity-0">
-        <div class="bg-graphite text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-goldAccent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span id="toast-message">Готово</span>
-        </div>
-    </div>
-
-    <!-- Основний контент -->
-    <main class="flex-1 pt-24 sm:pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
-
-        <!-- ================= СТОРІНКА: ГОЛОВНА ================= -->
-        <section id="page-home" class="page-section page-fade space-y-12 sm:space-y-16">
-            <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-14 shadow-soft border border-gray-100 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldAccent/10 text-navyAccent text-xs sm:text-sm font-medium" data-editable-key="home_badge">
-                        Індивідуальна робота №2 · Портфоліо
-                    </div>
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-graphite tracking-tight leading-tight" data-editable-key="home_title">
-                        Вітаю на моєму навчальному сайті з прикладної інформатики
-                    </h1>
-                    <p class="text-base sm:text-lg text-slateMuted leading-relaxed max-w-2xl" data-editable-key="home_subtitle">
-                        Мене звати Анастасія Васянович, я студентка першого курсу дистанційної форми навчання КНЕУ (спеціальність «Маркетинг», група РМ-102d). Тут зібрані мої навчальні матеріали, короткі відомості про мене, захоплення та виконані лабораторні завдання.
-                    </p>
-                    <div class="flex flex-wrap gap-3 pt-2">
-                        <button onclick="navigateTo('works')" class="px-6 py-3 rounded-xl bg-navyAccent hover:bg-navyHover text-white text-sm font-medium transition-all shadow-sm">
-                            Переглянути мої роботи
-                        </button>
-                        <button onclick="navigateTo('about')" class="px-6 py-3 rounded-xl bg-cream hover:bg-gray-100 text-graphite border border-gray-200 text-sm font-medium transition-all">
-                            Про мене
-                        </button>
-                        <button onclick="navigateTo('hobbies')" class="px-6 py-3 rounded-xl bg-cream hover:bg-gray-100 text-graphite border border-gray-200 text-sm font-medium transition-all">
-                            Мої захоплення
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Блок власного портретного фото -->
-                <div class="lg:col-span-5 flex flex-col items-center gap-3">
-                    <div class="w-full max-w-xs aspect-[3/4] rounded-2xl bg-cream border-2 border-dashed border-gray-300 overflow-hidden relative shadow-card">
-                        <img id="profile-photo-preview" src="https://placehold.co/600x800/F3F1EC/5C6672?text=%D0%92%D0%B0%D1%88%D0%B5+%D1%84%D0%BE%D1%82%D0%BE" alt="Портретне фото Анастасії Васянович" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex flex-wrap items-center justify-center gap-2">
-                        <label for="profile-photo-input" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-navyAccent hover:bg-navyHover text-white text-xs sm:text-sm font-medium transition-colors shadow-sm">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                            <span id="profile-photo-btn-label">Завантажити фото</span>
-                        </label>
-                        <input id="profile-photo-input" type="file" accept="image/*" class="hidden" onchange="handleProfilePhotoUpload(this)">
-                        <button id="profile-photo-delete-btn" onclick="deleteProfilePhoto()" class="hidden px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-medium transition-colors border border-red-100">
-                            Видалити фото
-                        </button>
-                    </div>
-                    <p class="text-xs text-slateMuted text-center max-w-xs">
-                        Фото автоматично зберігається у браузері (IndexedDB) та не зникає після оновлення сторінки.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Швидкі картки-переходи -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <button onclick="navigateTo('about')" class="text-left bg-white p-6 rounded-2xl border border-gray-100 shadow-card hover:border-navyAccent/30 hover:shadow-soft transition-all group">
-                    <div class="w-10 h-10 rounded-xl bg-navyAccent/10 text-navyAccent flex items-center justify-center mb-4 group-hover:bg-navyAccent group-hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-base font-semibold text-graphite mb-1">ПРО МЕНЕ</h3>
-                    <p class="text-sm text-slateMuted">КНЕУ · «Маркетинг» · РМ-102d · дистанційна форма навчання.</p>
-                </button>
-
-                <button onclick="navigateTo('hobbies')" class="text-left bg-white p-6 rounded-2xl border border-gray-100 shadow-card hover:border-navyAccent/30 hover:shadow-soft transition-all group">
-                    <div class="w-10 h-10 rounded-xl bg-goldAccent/15 text-navyAccent flex items-center justify-center mb-4 group-hover:bg-navyAccent group-hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-base font-semibold text-graphite mb-1">МОЇ ЗАХОПЛЕННЯ</h3>
-                    <p class="text-sm text-slateMuted">Спорт, музика та вокал, візуальне оформлення, маркетинг і подорожі.</p>
-                </button>
-
-                <button onclick="navigateTo('works')" class="text-left bg-white p-6 rounded-2xl border border-gray-100 shadow-card hover:border-navyAccent/30 hover:shadow-soft transition-all group">
-                    <div class="w-10 h-10 rounded-xl bg-navyAccent/10 text-navyAccent flex items-center justify-center mb-4 group-hover:bg-navyAccent group-hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-base font-semibold text-graphite mb-1">МОЇ РОБОТИ</h3>
-                    <p class="text-sm text-slateMuted" id="home-tasks-count-label">8 лабораторних та практичних завдань із можливістю прикріплення файлів.</p>
-                </button>
-            </div>
-        </section>
-
-        <!-- ================= СТОРІНКА: ПРО МЕНЕ ================= -->
-        <section id="page-about" class="page-section hidden page-fade space-y-8">
-            <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-soft border border-gray-100 space-y-8">
-                <div class="border-b border-gray-100 pb-6">
-                    <div class="text-xs font-semibold uppercase tracking-wider text-goldAccent mb-2" data-editable-key="about_kicker">Про студентку</div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-graphite" data-editable-key="about_title">ПРО МЕНЕ</h2>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-8 space-y-5 text-slateMuted text-base leading-relaxed">
-                        <p data-editable-key="about_p1">
-                            Я студентка першого курсу дистанційної форми навчання спеціальності «Маркетинг» у Київському національному економічному університеті імені Вадима Гетьмана (КНЕУ), група РМ-102d.
-                        </p>
-                        <p data-editable-key="about_p2">
-                            Паралельно з навчанням займаюся практичною роботою у сфері сервісу та управління. У навчанні ціную структуру, акуратність і прикладний результат — від роботи в електронних таблицях і текстових редакторах до оформлення презентацій та вебсторінок.
-                        </p>
-                        <p data-editable-key="about_p3">
-                            У цьому портфоліо представлені результати моєї роботи з курсу «Прикладна інформатика»: виконані практичні завдання та файли робіт, підготовлені під час семестру.
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-4 bg-cream rounded-2xl p-6 border border-gray-100 space-y-4">
-                        <h3 class="text-sm font-semibold uppercase tracking-wider text-navyAccent" data-editable-key="about_card_title">Основні відомості</h3>
-                        <dl class="space-y-3 text-sm">
-                            <div class="flex flex-col border-b border-gray-200/70 pb-2">
-                                <dt class="text-slateMuted text-xs">Ім’я та прізвище</dt>
-                                <dd class="font-medium text-graphite" data-editable-key="about_name">Анастасія Васянович</dd>
-                            </div>
-                            <div class="flex flex-col border-b border-gray-200/70 pb-2">
-                                <dt class="text-slateMuted text-xs">Університет</dt>
-                                <dd class="font-medium text-graphite" data-editable-key="about_uni">КНЕУ ім. Вадима Гетьмана</dd>
-                            </div>
-                            <div class="flex flex-col border-b border-gray-200/70 pb-2">
-                                <dt class="text-slateMuted text-xs">Спеціальність та група</dt>
-                                <dd class="font-medium text-graphite" data-editable-key="about_group">«Маркетинг», група РМ-102d</dd>
-                            </div>
-                            <div class="flex flex-col">
-                                <dt class="text-slateMuted text-xs">Форма навчання</dt>
-                                <dd class="font-medium text-graphite" data-editable-key="about_form">Дистанційна форма навчання</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= СТОРІНКА: МОЇ ЗАХОПЛЕННЯ ================= -->
-        <section id="page-hobbies" class="page-section hidden page-fade space-y-8">
-            <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-soft border border-gray-100 space-y-8">
-                <div class="border-b border-gray-100 pb-6">
-                    <div class="text-xs font-semibold uppercase tracking-wider text-goldAccent mb-2" data-editable-key="hobbies_kicker">Поза навчанням</div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-graphite" data-editable-key="hobbies_title">МОЇ ЗАХОПЛЕННЯ</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="p-6 rounded-2xl bg-cream border border-gray-100 space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-navyAccent text-white flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-graphite" data-editable-key="hobby_1_title">Спорт та активний спосіб життя</h3>
-                        <p class="text-sm text-slateMuted leading-relaxed" data-editable-key="hobby_1_desc">
-                            Регулярні тренування в залі, рух і підтримка здорового балансу між дистанційним навчанням, роботою та відпочинком.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-2xl bg-cream border border-gray-100 space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-navyAccent text-white flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-graphite" data-editable-key="hobby_2_title">Музика та вокал</h3>
-                        <p class="text-sm text-slateMuted leading-relaxed" data-editable-key="hobby_2_desc">
-                            Спів як творче перезавантаження та джерело натхнення після насиченого навчального тижня.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-2xl bg-cream border border-gray-100 space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-navyAccent text-white flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-graphite" data-editable-key="hobby_3_title">Візуальне оформлення та маркетинг</h3>
-                        <p class="text-sm text-slateMuted leading-relaxed" data-editable-key="hobby_3_desc">
-                            Робота з макетами, фотографіями, банерами та подарунковими сертифікатами, увага до чистоти кадру й деталей.
-                        </p>
-                    </div>
-
-                    <div class="p-6 rounded-2xl bg-cream border border-gray-100 space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-navyAccent text-white flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-graphite" data-editable-key="hobby_4_title">Подорожі та нові культури</h3>
-                        <p class="text-sm text-slateMuted leading-relaxed" data-editable-key="hobby_4_desc">
-                            Знайомство з іноземними мовами, сучасним сервісом і повсякденним життям у різних країнах світу.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= СТОРІНКА: МОЇ РОБОТИ (СПИСОК) ================= -->
-        <section id="page-works" class="page-section hidden page-fade space-y-8">
-            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-gray-100 space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-gray-100 pb-6">
-                    <div>
-                        <div class="text-xs font-semibold uppercase tracking-wider text-goldAccent mb-2" data-editable-key="works_kicker">Лабораторні та практичні роботи</div>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-graphite" data-editable-key="works_title">МОЇ РОБОТИ</h2>
-                        <p class="text-sm sm:text-base text-slateMuted mt-2 max-w-2xl" data-editable-key="works_intro">
-                            У цьому розділі зібрані мої роботи з курсу «Прикладна інформатика». Натисніть на будь-яке завдання, щоб прикріпити повний файл роботи (.pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .zip, .rar, .txt або зображення).
-                        </p>
-                    </div>
-                    <button onclick="addNewTask()" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-navyAccent hover:bg-navyHover text-white text-sm font-medium transition-colors shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                        </svg>
-                        <span>+ Додати завдання</span>
-                    </button>
-                </div>
-
-                <!-- Сітка завдань (Завдання 1 - Завдання 8 за замовчуванням) -->
-                <div id="works-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                    <!-- Генерується через JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ================= ПІДСТОРІНКА: ОКРЕМЕ ЗАВДАННЯ ================= -->
-        <section id="page-task" class="page-section hidden page-fade space-y-6">
-            <button onclick="navigateTo('works')" class="inline-flex items-center gap-2 text-sm font-medium text-slateMuted hover:text-navyAccent transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-                </svg>
-                <span>Повернутися до списку «МОЇ РОБОТИ»</span>
-            </button>
-
-            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-gray-100 space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-gray-100 pb-6">
-                    <div class="space-y-2 flex-1">
-                        <div class="text-xs font-semibold uppercase tracking-wider text-goldAccent">Прикладна інформатика · Підсторінка роботи</div>
-                        <h2 id="task-detail-title" class="text-2xl sm:text-3xl font-bold text-graphite">Завдання</h2>
-                        <p id="task-detail-desc" class="text-sm sm:text-base text-slateMuted leading-relaxed">
-                            Опис виконаного завдання. Увімкніть «Редагувати сторінку», щоб змінити назву або опис.
-                        </p>
-                    </div>
-                    <button onclick="promptDeleteCurrentTask()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 border border-red-100 transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                        </svg>
-                        <span>Видалити завдання</span>
-                    </button>
-                </div>
-
-                <!-- Зона завантаження файлу (Drag-and-Drop + кнопка) -->
-                <div class="space-y-4">
-                    <h3 class="text-base font-semibold text-graphite">Файл виконаної роботи</h3>
-
-                    <div id="task-dropzone" class="rounded-2xl border-2 border-dashed border-gray-300 bg-cream p-8 sm:p-10 text-center transition-all cursor-pointer hover:border-navyAccent/60">
-                        <input id="task-file-input" type="file" class="hidden" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.rar,.txt,image/*" onchange="handleTaskFileSelected(this)">
-                        <div class="flex flex-col items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-navyAccent/10 text-navyAccent flex items-center justify-center">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 2 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <p class="text-sm sm:text-base font-medium text-graphite">
-                                    Перетягніть файл сюди або <span class="text-navyAccent underline underline-offset-2">оберіть з комп’ютера</span>
-                                </p>
-                                <p class="text-xs text-slateMuted mt-1">
-                                    Підтримуються: .pdf, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .zip, .rar, .txt та зображення
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Картка прикріпленого файлу -->
-                    <div id="task-file-card" class="hidden rounded-2xl border border-gray-200 bg-white p-5 sm:p-6 space-y-5 shadow-card">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <div class="flex items-center gap-3.5 min-w-0">
-                                <div class="w-11 h-11 rounded-xl bg-navyAccent/10 text-navyAccent flex items-center justify-center shrink-0">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                                    </svg>
-                                </div>
-                                <div class="min-w-0">
-                                    <div id="task-file-name" class="text-sm sm:text-base font-semibold text-graphite truncate">file.docx</div>
-                                    <div id="task-file-meta" class="text-xs text-slateMuted">Розмір · Тип</div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <button onclick="downloadCurrentTaskFile()" class="px-3.5 py-2 rounded-xl bg-navyAccent hover:bg-navyHover text-white text-xs sm:text-sm font-medium transition-colors">
-                                    Завантажити файл
-                                </button>
-                                <button onclick="document.getElementById('task-file-input').click()" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-graphite text-xs sm:text-sm font-medium transition-colors">
-                                    Замінити
-                                </button>
-                                <button onclick="removeCurrentTaskFile()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-medium transition-colors">
-                                    Видалити
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Зона прев'ю (для зображень та PDF) -->
-                        <div id="task-file-preview" class="pt-4 border-t border-gray-100 hidden"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Підвал сайту -->
-    <footer class="bg-white border-t border-gray-200/70 py-8 px-4 sm:px-6 lg:px-8 mt-auto">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slateMuted">
-            <div data-editable-key="footer_text">© 2026 Анастасія Васянович · КНЕУ, «Маркетинг» (РМ-102d), дистанційна форма навчання</div>
-            <div>Прикладна інформатика · Навчальне портфоліо</div>
-        </div>
-    </footer>
-
-    <!-- Основна логіка (SPA, Редагування, localStorage, IndexedDB) -->
-    <script>
-        /* =========================================================
-           1. ПОЧАТКОВІ ДАНІ (ЛИШЕ 8 ЗАВДАНЬ, БЕЗ ЗАВДАННЯ 9)
-        ========================================================= */
-        const STORAGE_KEY_TEXTS = 'portfolio_av_texts_v2';
-        const STORAGE_KEY_TASKS = 'portfolio_av_tasks_v2';
-        const DB_NAME = 'PortfolioAVFilesDB';
-        const DB_VERSION = 1;
-        const STORE_FILES = 'taskFiles';
-        const STORE_PROFILE = 'profilePhoto';
-
-        const DEFAULT_TASKS = [
-            { id: 'task-1', title: 'Завдання 1', description: 'Прикріпіть файл із виконаним Завданням 1.' },
-            { id: 'task-2', title: 'Завдання 2 (частина 1)', description: 'Прикріпіть файл із виконаним Завданням 2 (частина 1).' },
-            { id: 'task-3', title: 'Завдання 3', description: 'Прикріпіть файл із виконаним Завданням 3.' },
-            { id: 'task-4', title: 'Завдання 4', description: 'Прикріпіть файл із виконаним Завданням 4.' },
-            { id: 'task-5', title: 'Завдання 5', description: 'Прикріпіть файл із виконаним Завданням 5.' },
-            { id: 'task-6', title: 'Завдання 6', description: 'Прикріпіть файл із виконаним Завданням 6.' },
-            { id: 'task-7', title: 'Завдання 7', description: 'Прикріпіть файл із виконаним Завданням 7.' },
-            { id: 'task-8', title: 'Завдання 8', description: 'Прикріпіть файл із виконаним Завданням 8.' }
-        ];
-
-        const DEFAULT_PLACEHOLDER_PHOTO = 'https://placehold.co/600x800/F3F1EC/5C6672?text=%D0%92%D0%B0%D1%88%D0%B5+%D1%84%D0%BE%D1%82%D0%BE';
-
-        let tasks = [];
-        let isEditing = false;
-        let currentTaskId = null;
-        let taskIdPendingDelete = null;
-        let currentObjectUrl = null;
-        let currentProfileObjectUrl = null;
-        let fileMetaCache = {}; // Кеш метаданих файлів для відображення статусу на картках
-
-        /* =========================================================
-           2. РОБОТА З INDEXEDDB (ЗБЕРЕЖЕННЯ ФАЙЛІВ ТА ФОТО)
-        ========================================================= */
-        function openDatabase() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open(DB_NAME, DB_VERSION);
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains(STORE_FILES)) {
-                        db.createObjectStore(STORE_FILES, { keyPath: 'taskId' });
-                    }
-                    if (!db.objectStoreNames.contains(STORE_PROFILE)) {
-                        db.createObjectStore(STORE_PROFILE, { keyPath: 'id' });
-                    }
-                };
-                request.onsuccess = () => resolve(request.result);
-                request.onerror = () => reject(request.error);
-            });
-        }
-
-        async function saveFileToDB(taskId, file) {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_FILES, 'readwrite');
-                tx.objectStore(STORE_FILES).put({
-                    taskId,
-                    name: file.name,
-                    type: file.type || 'application/octet-stream',
-                    size: file.size,
-                    updatedAt: Date.now(),
-                    blob: file
-                });
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        async function getFileFromDB(taskId) {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_FILES, 'readonly');
-                const req = tx.objectStore(STORE_FILES).get(taskId);
-                req.onsuccess = () => resolve(req.result || null);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function deleteFileFromDB(taskId) {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_FILES, 'readwrite');
-                tx.objectStore(STORE_FILES).delete(taskId);
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        async function getAllFilesMetaFromDB() {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_FILES, 'readonly');
-                const req = tx.objectStore(STORE_FILES).getAll();
-                req.onsuccess = () => {
-                    const map = {};
-                    (req.result || []).forEach(item => {
-                        map[item.taskId] = { name: item.name, size: item.size, type: item.type };
-                    });
-                    resolve(map);
-                };
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function saveProfilePhotoToDB(file) {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_PROFILE, 'readwrite');
-                tx.objectStore(STORE_PROFILE).put({ id: 'avatar', blob: file });
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        async function getProfilePhotoFromDB() {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_PROFILE, 'readonly');
-                const req = tx.objectStore(STORE_PROFILE).get('avatar');
-                req.onsuccess = () => resolve(req.result ? req.result.blob : null);
-                req.onerror = () => reject(req.error);
-            });
-        }
-
-        async function deleteProfilePhotoFromDB() {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction(STORE_PROFILE, 'readwrite');
-                tx.objectStore(STORE_PROFILE).delete('avatar');
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        async function clearAllDBStores() {
-            const db = await openDatabase();
-            return new Promise((resolve, reject) => {
-                const tx = db.transaction([STORE_FILES, STORE_PROFILE], 'readwrite');
-                tx.objectStore(STORE_FILES).clear();
-                tx.objectStore(STORE_PROFILE).clear();
-                tx.oncomplete = () => resolve();
-                tx.onerror = () => reject(tx.error);
-            });
-        }
-
-        /* =========================================================
-           3. НАВІГАЦІЯ ТА МЕНЮ
-        ========================================================= */
-        function navigateTo(pageId, taskId = null) {
-            document.querySelectorAll('.page-section').forEach(sec => {
-                sec.classList.add('hidden');
-            });
-
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('text-navyAccent', 'bg-navyAccent/5');
-                link.classList.add('text-slateMuted');
-            });
-
-            if (pageId === 'task' && taskId) {
-                currentTaskId = taskId;
-                document.getElementById('page-task').classList.remove('hidden');
-                const worksNav = document.querySelector('[data-nav="works"]');
-                if (worksNav) {
-                    worksNav.classList.add('text-navyAccent', 'bg-navyAccent/5');
-                    worksNav.classList.remove('text-slateMuted');
-                }
-                renderTaskDetail(taskId);
-            } else {
-                const target = document.getElementById(`page-${pageId}`);
-                if (target) target.classList.remove('hidden');
-                const activeNav = document.querySelector(`[data-nav="${pageId}"]`);
-                if (activeNav) {
-                    activeNav.classList.add('text-navyAccent', 'bg-navyAccent/5');
-                    activeNav.classList.remove('text-slateMuted');
-                }
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const openIcon = document.getElementById('menu-icon-open');
-            const closeIcon = document.getElementById('menu-icon-close');
-            const isHidden = menu.classList.contains('hidden');
-            menu.classList.toggle('hidden', !isHidden);
-            openIcon.classList.toggle('hidden', isHidden);
-            closeIcon.classList.toggle('hidden', !isHidden);
-        }
-
-        /* =========================================================
-           4. РЕЖИМ РЕДАГУВАННЯ ТА ЗБЕРЕЖЕННЯ ТЕКСТІВ
-        ========================================================= */
-        function loadSavedTexts() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_TEXTS);
-                if (!raw) return;
-                const saved = JSON.parse(raw);
-                Object.keys(saved).forEach(key => {
-                    const el = document.querySelector(`[data-editable-key="${key}"]`);
-                    if (el) el.innerText = saved[key];
-                });
-            } catch (err) {
-                console.error('Помилка читання збережених текстів:', err);
-            }
-        }
-
-        function saveEditableText(key, value) {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_TEXTS);
-                const saved = raw ? JSON.parse(raw) : {};
-                saved[key] = value;
-                localStorage.setItem(STORAGE_KEY_TEXTS, JSON.stringify(saved));
-            } catch (err) {
-                console.error('Помилка збереження тексту:', err);
-            }
-        }
-
-        function toggleEditMode() {
-            isEditing = !isEditing;
-            document.body.classList.toggle('is-editing', isEditing);
-
-            const label = document.getElementById('edit-toggle-label');
-            const btn = document.getElementById('edit-toggle-btn');
-            const banner = document.getElementById('edit-banner');
-
-            if (isEditing) {
-                label.innerText = 'Готово';
-                btn.classList.add('bg-navyAccent', 'text-white', 'border-navyAccent');
-                btn.classList.remove('bg-white', 'text-graphite', 'border-gray-200');
-                banner.classList.remove('hidden');
-                showToast('Режим редагування увімкнено');
-            } else {
-                label.innerText = 'Редагувати сторінку';
-                btn.classList.remove('bg-navyAccent', 'text-white', 'border-navyAccent');
-                btn.classList.add('bg-white', 'text-graphite', 'border-gray-200');
-                banner.classList.add('hidden');
-                showToast('Усі зміни збережено');
-            }
-
-            // Вмикаємо/вимикаємо contenteditable для всіх текстових полів
-            document.querySelectorAll('[data-editable-key]').forEach(el => {
-                el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
-            });
-
-            // Оновлюємо деталі відкритого завдання та сітку робіт
-            renderWorksGrid();
-            if (currentTaskId && !document.getElementById('page-task').classList.contains('hidden')) {
-                applyEditabilityToTaskDetail();
-            }
-        }
-
-        function bindEditableListeners() {
-            document.querySelectorAll('[data-editable-key]').forEach(el => {
-                el.addEventListener('input', () => {
-                    const key = el.getAttribute('data-editable-key');
-                    saveEditableText(key, el.innerText);
-                });
-            });
-        }
-
-        /* =========================================================
-           5. УПРАВЛІННЯ СПИСКОМ ЗАВДАНЬ (ДОДАВАННЯ, ВИДАЛЕННЯ, ЗМІНА)
-        ========================================================= */
-        function loadTasks() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_TASKS);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        tasks = parsed;
-                        return;
-                    }
-                }
-            } catch (err) {
-                console.error('Помилка читання списку завдань:', err);
-            }
-            tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
-        }
-
-        function saveTasks() {
-            try {
-                localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(tasks));
-            } catch (err) {
-                console.error('Помилка збереження списку завдань:', err);
-            }
-        }
-
-        function addNewTask() {
-            const nextNum = tasks.length + 1;
-            const newTask = {
-                id: 'task-' + Date.now(),
-                title: `Завдання ${nextNum}`,
-                description: `Прикріпіть файл із виконаним Завданням ${nextNum}.`
-            };
-            tasks.push(newTask);
-            saveTasks();
-            renderNavigationMenus();
-            renderWorksGrid();
-            showToast(`Додано «${newTask.title}»`);
-        }
-
-        function promptDeleteTask(taskId, event) {
-            if (event) event.stopPropagation();
-            const task = tasks.find(t => t.id === taskId);
-            if (!task) return;
-            taskIdPendingDelete = taskId;
-            document.getElementById('delete-task-modal-text').innerText =
-                `Ви впевнені, що хочете видалити «${task.title}» разом із прикріпленим файлом?`;
-            const modal = document.getElementById('delete-task-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function promptDeleteCurrentTask() {
-            if (currentTaskId) promptDeleteTask(currentTaskId);
-        }
-
-        function closeDeleteTaskModal() {
-            taskIdPendingDelete = null;
-            const modal = document.getElementById('delete-task-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        async function confirmDeleteTask() {
-            if (!taskIdPendingDelete) return;
-            const deletedId = taskIdPendingDelete;
-            tasks = tasks.filter(t => t.id !== deletedId);
-            saveTasks();
-            await deleteFileFromDB(deletedId);
-            delete fileMetaCache[deletedId];
-            closeDeleteTaskModal();
-            renderNavigationMenus();
-            renderWorksGrid();
-            if (currentTaskId === deletedId) {
-                currentTaskId = null;
-                navigateTo('works');
-            }
-            showToast('Завдання видалено');
-        }
-
-        function renderNavigationMenus() {
-            const dropdown = document.getElementById('desktop-tasks-dropdown');
-            const mobileList = document.getElementById('mobile-tasks-list');
-            const countLabel = document.getElementById('home-tasks-count-label');
-
-            if (countLabel) {
-                countLabel.innerText = `${tasks.length} завдань із можливістю прикріплення повних файлів робіт.`;
-            }
-
-            dropdown.innerHTML = '';
-            mobileList.innerHTML = '';
-
-            if (tasks.length === 0) {
-                dropdown.innerHTML = '<div class="px-4 py-2 text-xs text-slateMuted">Немає завдань</div>';
-                mobileList.innerHTML = '<div class="px-3 py-2 text-xs text-slateMuted">Немає завдань</div>';
-                return;
-            }
-
-            tasks.forEach(task => {
-                const btn = document.createElement('button');
-                btn.className = 'w-full text-left px-4 py-2 text-sm text-graphite hover:bg-navyAccent/5 hover:text-navyAccent transition-colors truncate';
-                btn.innerText = task.title;
-                btn.onclick = () => navigateTo('task', task.id);
-                dropdown.appendChild(btn);
-
-                const mBtn = document.createElement('button');
-                mBtn.className = 'w-full text-left px-3 py-2 rounded-lg text-sm text-slateMuted hover:text-navyAccent hover:bg-gray-50 truncate';
-                mBtn.innerText = task.title;
-                mBtn.onclick = () => {
-                    navigateTo('task', task.id);
-                    toggleMobileMenu();
-                };
-                mobileList.appendChild(mBtn);
-            });
-        }
-
-        function renderWorksGrid() {
-            const grid = document.getElementById('works-grid');
-            grid.innerHTML = '';
-
-            if (tasks.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-12 px-4 bg-cream rounded-2xl border border-dashed border-gray-300">
-                        <p class="text-sm text-slateMuted mb-3">Список завдань порожній.</p>
-                        <button onclick="addNewTask()" class="px-4 py-2 rounded-xl bg-navyAccent text-white text-sm font-medium">+ Додати перше завдання</button>
-                    </div>
-                `;
-                return;
-            }
-
-            tasks.forEach((task, index) => {
-                const meta = fileMetaCache[task.id];
-                const card = document.createElement('div');
-                card.className = 'group relative bg-cream hover:bg-white rounded-2xl p-5 border border-gray-200/80 hover:border-navyAccent/40 hover:shadow-soft transition-all flex flex-col justify-between gap-4';
-
-                card.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-navyAccent shadow-sm">
-                            ${index + 1}
-                        </span>
-                        <button onclick="promptDeleteTask('${task.id}', event)" title="Видалити завдання" class="p-1.5 rounded-lg text-slateMuted hover:text-red-600 hover:bg-red-50 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <h3 class="text-base font-semibold text-graphite leading-snug" data-task-title="${task.id}">${escapeHtml(task.title)}</h3>
-                        <p class="text-xs text-slateMuted truncate">
-                            ${meta ? `📎 ${escapeHtml(meta.name)}` : 'Файл ще не прикріплено'}
-                        </p>
-                    </div>
-
-                    <div class="flex items-center justify-between pt-2 border-t border-gray-200/60">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium ${meta ? 'bg-green-50 text-green-700 border border-green-100' : 'bg-gray-100 text-slateMuted'}">
-                            ${meta ? 'Завантажено' : 'Очікує файл'}
-                        </span>
-                        <button onclick="navigateTo('task', '${task.id}')" class="text-xs font-semibold text-navyAccent hover:underline">
-                            Відкрити →
-                        </button>
-                    </div>
-                `;
-
-                grid.appendChild(card);
-
-                // Якщо активний режим редагування — дозволяємо перейменовувати прямо в картці
-                if (isEditing) {
-                    const titleEl = card.querySelector(`[data-task-title="${task.id}"]`);
-                    titleEl.setAttribute('contenteditable', 'true');
-                    titleEl.addEventListener('click', (e) => e.stopPropagation());
-                    titleEl.addEventListener('input', () => {
-                        task.title = titleEl.innerText.trim() || 'Завдання';
-                        saveTasks();
-                        renderNavigationMenus();
-                    });
-                }
-            });
-        }
-
-        function applyEditabilityToTaskDetail() {
-            const titleEl = document.getElementById('task-detail-title');
-            const descEl = document.getElementById('task-detail-desc');
-            titleEl.setAttribute('contenteditable', isEditing ? 'true' : 'false');
-            descEl.setAttribute('contenteditable', isEditing ? 'true' : 'false');
-        }
-
-        async function renderTaskDetail(taskId) {
-            const task = tasks.find(t => t.id === taskId);
-            if (!task) {
-                navigateTo('works');
-                return;
-            }
-
-            const titleEl = document.getElementById('task-detail-title');
-            const descEl = document.getElementById('task-detail-desc');
-
-            titleEl.innerText = task.title;
-            descEl.innerText = task.description || '';
-
-            // Перезапис обробників редагування
-            titleEl.oninput = () => {
-                task.title = titleEl.innerText.trim() || 'Завдання';
-                saveTasks();
-                renderNavigationMenus();
-                renderWorksGrid();
-            };
-            descEl.oninput = () => {
-                task.description = descEl.innerText;
-                saveTasks();
-            };
-
-            applyEditabilityToTaskDetail();
-            await refreshTaskFileUI(taskId);
-        }
-
-        /* =========================================================
-           6. ЗАВАНТАЖЕННЯ, ПРЕВ'Ю ТА ВИДАЛЕННЯ ФАЙЛІВ РОБІТ
-        ========================================================= */
-        function setupDropzone() {
-            const dropzone = document.getElementById('task-dropzone');
-            const fileInput = document.getElementById('task-file-input');
-
-            dropzone.addEventListener('click', () => fileInput.click());
-
-            ['dragenter', 'dragover'].forEach(evtName => {
-                dropzone.addEventListener(evtName, (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    dropzone.classList.add('dropzone-active');
-                });
-            });
-
-            ['dragleave', 'drop'].forEach(evtName => {
-                dropzone.addEventListener(evtName, (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    dropzone.classList.remove('dropzone-active');
-                });
-            });
-
-            dropzone.addEventListener('drop', async (e) => {
-                const file = e.dataTransfer.files && e.dataTransfer.files[0];
-                if (file && currentTaskId) {
-                    await saveAndDisplayTaskFile(currentTaskId, file);
-                }
-            });
-        }
-
-        async function handleTaskFileSelected(input) {
-            const file = input.files && input.files[0];
-            if (file && currentTaskId) {
-                await saveAndDisplayTaskFile(currentTaskId, file);
-            }
-            input.value = '';
-        }
-
-        async function saveAndDisplayTaskFile(taskId, file) {
-            try {
-                await saveFileToDB(taskId, file);
-                fileMetaCache[taskId] = { name: file.name, size: file.size, type: file.type };
-                await refreshTaskFileUI(taskId);
-                renderWorksGrid();
-                showToast(`Файл «${file.name}» збережено`);
-            } catch (err) {
-                console.error('Помилка збереження файлу:', err);
-                showToast('Не вдалося зберегти файл');
-            }
-        }
-
-        async function refreshTaskFileUI(taskId) {
-            if (currentObjectUrl) {
-                URL.revokeObjectURL(currentObjectUrl);
-                currentObjectUrl = null;
-            }
-
-            const card = document.getElementById('task-file-card');
-            const preview = document.getElementById('task-file-preview');
-            const fileNameEl = document.getElementById('task-file-name');
-            const fileMetaEl = document.getElementById('task-file-meta');
-
-            const record = await getFileFromDB(taskId);
-            if (!record) {
-                card.classList.add('hidden');
-                preview.classList.add('hidden');
-                preview.innerHTML = '';
-                return;
-            }
-
-            card.classList.remove('hidden');
-            fileNameEl.innerText = record.name;
-            fileMetaEl.innerText = `${formatBytes(record.size)} · ${record.type || 'Файл'}`;
-
-            currentObjectUrl = URL.createObjectURL(record.blob);
-
-            // Прев'ю для зображень та PDF
-            if (record.type.startsWith('image/')) {
-                preview.classList.remove('hidden');
-                preview.innerHTML = `
-                    <div class="rounded-xl overflow-hidden border border-gray-100 bg-cream p-2 flex justify-center">
-                        <img src="${currentObjectUrl}" alt="${escapeHtml(record.name)}" class="max-h-[480px] w-auto rounded-lg object-contain">
-                    </div>
-                `;
-            } else if (record.type === 'application/pdf' || record.name.toLowerCase().endsWith('.pdf')) {
-                preview.classList.remove('hidden');
-                preview.innerHTML = `
-                    <iframe src="${currentObjectUrl}" class="w-full h-[500px] rounded-xl border border-gray-200 bg-white"></iframe>
-                `;
-            } else {
-                preview.classList.add('hidden');
-                preview.innerHTML = '';
-            }
-        }
-
-        async function downloadCurrentTaskFile() {
-            if (!currentTaskId) return;
-            const record = await getFileFromDB(currentTaskId);
-            if (!record) return;
-            const url = URL.createObjectURL(record.blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = record.name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-        }
-
-        async function removeCurrentTaskFile() {
-            if (!currentTaskId) return;
-            await deleteFileFromDB(currentTaskId);
-            delete fileMetaCache[currentTaskId];
-            await refreshTaskFileUI(currentTaskId);
-            renderWorksGrid();
-            showToast('Файл видалено');
-        }
-
-        /* =========================================================
-           7. ПОРТРЕТНЕ ФОТО НА ГОЛОВНІЙ
-        ========================================================= */
-        async function loadProfilePhoto() {
-            try {
-                const blob = await getProfilePhotoFromDB();
-                const img = document.getElementById('profile-photo-preview');
-                const delBtn = document.getElementById('profile-photo-delete-btn');
-                const lbl = document.getElementById('profile-photo-btn-label');
-
-                if (currentProfileObjectUrl) {
-                    URL.revokeObjectURL(currentProfileObjectUrl);
-                    currentProfileObjectUrl = null;
-                }
-
-                if (blob) {
-                    currentProfileObjectUrl = URL.createObjectURL(blob);
-                    img.src = currentProfileObjectUrl;
-                    delBtn.classList.remove('hidden');
-                    lbl.innerText = 'Замінити фото';
-                } else {
-                    img.src = DEFAULT_PLACEHOLDER_PHOTO;
-                    delBtn.classList.add('hidden');
-                    lbl.innerText = 'Завантажити фото';
-                }
-            } catch (err) {
-                console.error('Помилка завантаження фото:', err);
-            }
-        }
-
-        async function handleProfilePhotoUpload(input) {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            try {
-                await saveProfilePhotoToDB(file);
-                await loadProfilePhoto();
-                showToast('Портретне фото збережено');
-            } catch (err) {
-                console.error('Помилка збереження фото:', err);
-                showToast('Не вдалося зберегти фото');
-            }
-            input.value = '';
-        }
-
-        async function deleteProfilePhoto() {
-            await deleteProfilePhotoFromDB();
-            await loadProfilePhoto();
-            showToast('Фото видалено');
-        }
-
-        /* =========================================================
-           8. СКИДАННЯ ЗМІН (МОДАЛЬНЕ ВІКНО)
-        ========================================================= */
-        function openResetModal() {
-            const modal = document.getElementById('reset-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeResetModal() {
-            const modal = document.getElementById('reset-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        async function confirmResetAll() {
-            localStorage.removeItem(STORAGE_KEY_TEXTS);
-            localStorage.removeItem(STORAGE_KEY_TASKS);
-            await clearAllDBStores();
-            closeResetModal();
-            window.location.reload();
-        }
-
-        /* =========================================================
-           9. ДОПОМІЖНІ ФУНКЦІЇ
-        ========================================================= */
-        function formatBytes(bytes) {
-            if (bytes === 0) return '0 Б';
-            const k = 1024;
-            const sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-message');
-            toastMsg.innerText = msg;
-            toast.classList.remove('hidden');
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-4', 'opacity-0');
-            });
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-4', 'opacity-0');
-                setTimeout(() => toast.classList.add('hidden'), 300);
-            }, 2600);
-        }
-
-        /* =========================================================
-           10. ІНІЦІАЛІЗАЦІЯ
-        ========================================================= */
-        window.addEventListener('DOMContentLoaded', async () => {
-            loadSavedTexts();
-            bindEditableListeners();
-            loadTasks();
-            setupDropzone();
-            try {
-                fileMetaCache = await getAllFilesMetaFromDB();
-            } catch (err) {
-                console.error('Помилка читання метаданих файлів:', err);
-            }
-            await loadProfilePhoto();
-            renderNavigationMenus();
-            renderWorksGrid();
-        });
-    </script>
+        <a class="btn" href="${encodeURI(t.file)}" download>Відкрити / завантажити</a>
+      </div>
+    `).join("");
+  </script>
 </body>
 </html>
